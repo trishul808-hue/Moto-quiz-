@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>AutoQuiz Pro</title>
+  <meta name="theme-color" content="#141a2e"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192"/>
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <!-- Header Stats -->
+    <header class="stats">
+      <div class="stat">
+        <div class="stat-number" id="totalScore">0</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="xpPoints">0 🚘</div>
+        <div class="stat-label">XP Points</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number" id="streak">0</div>
+        <div class="stat-label">Streak</div>
+      </div>
+    </header>
+
+    <!-- Home Screen -->
+    <section id="home" class="card">
+      <h1 class="title">Choose Your Category</h1>
+      <p class="subtitle">Test your knowledge across different vehicle types</p>
+      <div class="grid">
+        <button class="cat cars" data-cat="cars">🚗<span>Cars</span><small>Engines, specs, manufacturers</small></button>
+        <button class="cat planes" data-cat="planes">✈️<span>Planes</span><small>Aviation & aircraft specs</small></button>
+        <button class="cat bikes" data-cat="bikes">🏍️<span>Bikes</span><small>Motorcycles & performance</small></button>
+        <button class="cat trains" data-cat="trains">🚆<span>Trains</span><small>Railways & locomotives</small></button>
+      </div>
+      <div class="install-tip" id="installTip">Installable as an app. Use your browser's “Add to Home Screen”.</div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz" class="card hidden">
+      <div class="row">
+        <span class="pill warn" id="qIndex">Question 1/10</span>
+        <span class="pill info" id="qCat">Category</span>
+      </div>
+      <h2 id="questionText" class="question">Question text</h2>
+      <div id="options" class="options"></div>
+
+      <div class="actions">
+        <button id="homeBtn" class="btn ghost">Home</button>
+        <button id="nextBtn" class="btn primary">Next Question</button>
+      </div>
+      <div id="feedback" class="feedback"></div>
+    </section>
+
+    <footer class="footer">
+      <img src="assets/icons/logo.png" alt="AutoQuiz Pro Logo" class="logo"/>
+      <div>AutoQuiz Pro • A lightweight PWA quiz for vehicle geeks</div>
+    </footer>
+  </div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
